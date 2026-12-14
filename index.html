@@ -1,102 +1,150 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>KOSMIK UNDERTALE</title>
-    <!-- значок вкладки: пиксельное сердце -->
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23f00' d='M1 0h2v1H1zM6 0h2v1H6zM0 1h4v1H0zM5 1h4v1H5zM0 2h9v2H0zM1 4h7v1H1zM2 5h5v1H2zM3 6h3v1H3zM4 7h1v1H4z'/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css?v=6">
-</head>
-<body>
-
-    <canvas id="space-canvas"></canvas>
-
-    <audio id="bg-music" loop>
-        <source src="menu_music.mp3" type="audio/mpeg">
-    </audio>
-    <!-- Гул корабля на карте -->
-    <audio id="ship-ambient" loop preload="auto">
-        <source src="ship_ambient.mp3" type="audio/mpeg">
-    </audio>
-
-    <!-- Информация о музыке (слева) -->
-    <!-- Music by zero-project | www.zero-project.gr — «Gothic», лицензия CC BY 4.0
-         (https://creativecommons.org/licenses/by/4.0/). Громкость уменьшена, файл перекодирован. -->
-    <div id="music-info">🎵 zero-project — Gothic</div>
-
-    <!-- Кнопка микрофона (справа) -->
-    <button id="music-btn" onclick="toggleMusic()">🎤</button>
-
-    <!-- Главное меню -->
-    <div class="menu-wrapper" id="main-menu">
-        <div class="game-title">KOSMIK<br>UNDERTALE</div>
-        <div class="menu-buttons">
-            <button class="menu-btn" onclick="action('continue')">Продолжить игру</button>
-            <button class="menu-btn" onclick="action('new_game')">Начать новую</button>
-            <button class="menu-btn" onclick="action('settings')">Настройки</button>
-        </div>
-    </div>
-
-    <!-- Экран игры -->
-    <div id="game-screen">
-        <!-- Диалоги -->
-        <div id="scene-awake" class="scene">
-            <div class="text-box">
-                <p id="dialogue-text">Вы медленно открываете глаза...</p>
-                <button id="next-btn">Далее ▶</button>
-            </div>
-        </div>
-
-        <!-- Титры -->
-        <div id="splash-screen" style="display: none;">
-            <h1>Maksimozo<br>представляет</h1>
-        </div>
-
-        <!-- КАРТА КОРАБЛЯ: всё рисует ship.js -->
-        <div id="map-container" style="display: none;">
-            <canvas id="ship-canvas"></canvas>
-        </div>
-
-        <!-- БОЙ: всё рисует battle.js -->
-        <div id="battle-screen" style="display: none;">
-            <canvas id="battle-canvas"></canvas>
-            <!-- джойстик в бою: сердце двигается только им (на телефоне) -->
-            <div id="battle-joy"><div id="bj-base"><div id="bj-stick"></div></div></div>
-
-            <!-- ЭКРАН СМЕРТИ -->
-            <div id="death-screen" style="display: none;">
-                <div id="death-animation-area">
-                    <img id="dead-hero" src="pixelart-9643229_1280.png" alt="ГГ">
-                    <img id="killer-symbiote" src="1000098981-removebg-preview.png" alt="Симбиот">
-                </div>
-                <h1 id="death-title">ВЫ ПОГИБЛИ</h1>
-
-                <div id="death-tip">
-                    <p>СОВЕТ: Некоторых врагов невозможно победить в лоб. Возможно, стоит поискать другой путь...</p>
-                </div>
-                <p id="death-continue">Нажми, чтобы продолжить</p>
-            </div>
-        </div>
-
-        <!-- Управление -->
-        <div id="controls" style="display: none;">
-            <div id="joystick-area">
-                <div id="joystick-base">
-                    <div id="joystick-stick"></div>
-                </div>
-            </div>
-            <div id="action-buttons">
-                <button class="action-btn" id="btn-z">Z</button>
-                <button class="action-btn" id="btn-x">X</button>
-                <button class="action-btn" id="btn-c">C</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ?v=6 — чтобы телефон не взял старые файлы из памяти. Поменял файлы — увеличь число -->
-    <script src="menu.js?v=6"></script>
-    <script src="ship.js?v=6"></script>
-    <script src="battle.js?v=6"></script>
-</body>
-</html>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kosmik Undertale — Chapter 2</title><style>body{background:#12131d;color:#e5e3ef;font:16px system-ui;max-width:680px;margin:40px auto;padding:16px}h1{font-size:25px}button,input{font:inherit;margin:7px 0}button{background:#252b40;color:#fff;border:1px solid #6f7691;border-radius:8px;padding:12px 16px;cursor:pointer}button:disabled{opacity:.4}label{display:block;color:#a8b3cf}pre{white-space:pre-wrap;background:#202333;padding:15px;border-radius:8px}a{color:#acbaff}</style><h1>KOSMIK UNDERTALE / Глава 2</h1><p>Патч вентиляции и первых двух фаз неизвестного противника. Основная игра сохраняется. Сначала сделайте копии исходников.</p><button id="online">Загрузить исходники с GitHub и собрать</button><p>Если загрузка заблокирована, выберите три оригинальных файла:</p><label>ship.js <input id="ship" type="file" accept=".js"></label><label>battle.js <input id="battle" type="file" accept=".js"></label><label>index.html <input id="index" type="file" accept=".html"></label><button id="local">Собрать из выбранных файлов</button><pre id="status">Ожидаю исходники.</pre><div id="downloads"></div><p>После сборки скачайте все три файла и замените одноимённые файлы в тестовой копии проекта. Вход: под белой лампой в жилом отсеке, лицом вверх, Z. В бою работают прежние кнопки и джойстик. После двух фаз — тестовое завершение главы.</p><script>
+'use strict';
+function patch(s,a,b){if(s.split(a).length!==2)throw Error('Не найдена или неоднозначна строка: '+a.slice(0,100));return s.replace(a,b);}
+function shipPatch(s){
+const p=(a,b)=>s=patch(s,a,b);
+p('// Отсеки: название',`// KOSMIK CHAPTER 2: VENT
+for(let y=29;y<=45;y++){
+ const row=Array(44).fill(' ');
+ if(y<=33)for(let x=2;x<=28;x++)row[x]=(y===29||y===33||x===2||x===28)?'#':((x>=11&&x<=13)||x>=25?',':'.');
+ if(y>=35)for(let x=9;x<=29;x++)row[x]=(y<=36||y===45||x===9||x===29)?'#':'.';
+ MAP.push(row.join(''));
+}
+// Отсеки: название`);
+p('const START = {',`ROOMS.push({name:'ВЕНТИЛЯЦИЯ',dark:.66,x:3,y:29,w:25,h:5},{name:'ТЕХНИЧЕСКИЙ ОТСЕК',dark:.43,x:10,y:35,w:19,h:10});
+const START = {`);
+p('// ---------- служебное ----------',`for(const x of [5,10,16,22,26])LIGHTS.push({x,y:31,r:95,c:'#91b4d8',g:.13});
+for(const x of [12,19,26])LIGHTS.push({x,y:39,r:155,c:'#d9e7ff',g:.16});
+LIGHTS.push({x:12,y:31,r:75,c:'#ff3535',g:.2,fx:'alarm'});
+// ---------- служебное ----------`);
+p('function update(dt) {',`const VHATCH={x:40.9*T,y:3.1*T};
+let ventStage='idle',ventT=0,ventSeen=false;
+function enterVent(){
+ HERO.flags.ventOpen=true;saveGame();P.x=4.5*T;P.y=31.9*T;P.dir='right';P.frame=0;state='play';ventStage='idle';fadeA=1;updateCam();
+}
+function openVent(){
+ if(ventStage!=='idle')return;
+ if(HERO.flags.ventOpen)return enterVent();
+ say(['* Решётка держится на одном гвозде.','* Вы осторожно снимаете её.'],()=>{ventStage='opening';ventT=0;state='ventscene';joyReset();SFX.door();});
+}
+function updateVent(dt){
+ if(ventStage==='idle')return false;
+ ventT+=dt;
+ if(ventStage==='opening'&&ventT>=.72){HERO.flags.ventOpen=true;ventStage='idle';state='play';say(['* Проход открыт.'],enterVent);}
+ else if(ventStage==='look'&&ventT>=3.3){ventStage='idle';ventSeen=true;state='play';fadeA=.25;}
+ else if(ventStage==='fall'&&ventT>=.75){P.x=19*T;P.y=42*T;P.dir='up';P.frame=0;ventStage='machine';ventT=0;fadeA=.65;curRoom=roomAt(P.x,P.y-4);if(curRoom)showRoom(curRoom.name);}
+ else if(ventStage==='machine'&&ventT>=2){ventStage='idle';pauseShip();if(typeof window.startUnknownEncounter==='function')window.startUnknownEncounter();else resumeShip({});}
+ updateCam();return true;
+}
+function drawVentWorld(c){
+ const x=VHATCH.x,y=VHATCH.y,p=HERO.flags.ventOpen?1:ventStage==='opening'?Math.min(1,ventT/.72):0;
+ R(c,'#0b111c',x-24,y-25,48,38);R(c,'#708298',x-26,y-27,52,3);R(c,'#465369',x-26,y+13,52,3);
+ c.save();c.translate(x+p*40,y+p*11);c.rotate(p*.25);R(c,'#2d3b4c',-23,-23,46,35);
+ for(let i=-19;i<23;i+=7)R(c,'#9aa8b4',i,-20,3,29);for(const j of [-17,5])R(c,'#596779',-20,j,40,3);R(c,'#c8d4e0',-19,-20,2,2);c.restore();
+ if(P.y>=35*T){const t=ventStage==='machine'?ventT:2;for(let i=0;i<4;i++){const xx=(12+i*4)*T;R(c,'#424d59',xx,37*T,8,2*T);const yy=37*T+Math.sin(t*7+i)*5;R(c,'#677482',xx-18,yy+29,44,12);hazard(c,xx-18,yy+29,44,8);}}
+}
+function drawVentCutscene(){
+ if(!['look','fall','machine'].includes(ventStage))return;
+ cx.setTransform(1,0,0,1,0,0);
+ if(ventStage==='fall'){R(cx,'rgba(0,0,0,'+Math.min(1,ventT*2)+')',0,0,VW,VH);return;}
+ if(ventStage==='look'){
+ const w=Math.min(VW-30,240),h=Math.min(VH-40,160),x=(VW-w)/2,y=(VH-h)/2;
+ R(cx,'rgba(0,0,0,.92)',0,0,VW,VH);R(cx,'#364354',x-3,y-3,w+6,h+6);R(cx,'#101620',x,y,w,h);
+ cx.save();cx.beginPath();cx.rect(x,y,w,h);cx.clip();
+ for(let a=0;a<w;a+=24)for(let z=0;z<h;z+=24)R(cx,'#252b35',x+a+1,y+z+1,22,22);
+ if(ventT<1.6){
+ if(heroImg.complete&&heroImg.naturalWidth)cx.drawImage(heroImg,0,0,28,46,x+w*.52,y+h*.32,28,46);
+ const glow=cx.createRadialGradient(x+w*.5,y+15,2,x+w*.5,y+15,h*.8);glow.addColorStop(0,'rgba(255,50,45,'+(.35+.18*Math.sin(ventT*7))+')');glow.addColorStop(1,'rgba(255,30,30,0)');cx.fillStyle=glow;cx.fillRect(x,y,w,h);
+ }else if(ventT<2.1)R(cx,'#030406',x,y,w,h);
+ else{R(cx,'#10151d',x,y,w,h);R(cx,'#85262b',x+w*.48,y+10,10,3);cx.fillStyle='#b9c3cf';cx.font='10px monospace';cx.fillText('СИГНАЛ ПОТЕРЯН',x+12,y+h-14);}
+ for(let a=0;a<w;a+=28)R(cx,'rgba(10,15,23,.78)',x+a,y,5,h);cx.restore();return;
+ }
+ if(ventT>1.3){const p=Math.min(1,(ventT-1.3)/.32),xx=VW*(1.1-.6*p),yy=VH*.38;for(let i=5;i>=0;i--)R(cx,'rgba(0,0,0,'+(.85-i*.13)+')',xx+i*13,yy-16,25,48);R(cx,'#ee3945',xx+4,yy-5,5,2);if(ventT>1.8)R(cx,'rgba(0,0,0,'+Math.min(1,(ventT-1.8)*5)+')',0,0,VW,VH);}
+}
+function update(dt) {`);
+p("    if (state === 'enc') return updateEncounter(dt);","    if (state === 'enc') return updateEncounter(dt);\n    if(updateVent(dt))return;");
+p('    const room = roomAt(P.x, P.y - 4);',`    if(state==='play'&&P.y>=30*T&&P.y<33*T){
+      if(!ventSeen&&P.x>=11*T&&P.x<14*T){ventStage='look';ventT=0;state='ventscene';joyReset();return;}
+      if(P.x>=25*T){ventStage='fall';ventT=0;state='ventscene';joyReset();SFX.alert();return;}
+    }
+    const room = roomAt(P.x, P.y - 4);`);
+p('function interact() {\n    const v',`function interact() {
+ if(P.y>=4*T&&P.y<5.8*T&&Math.abs(P.x-VHATCH.x)<1.5*T&&P.dir==='up')return openVent();
+ const v`);
+p('    drawDoors(cx); drawLampBases(cx);','    drawDoors(cx); drawLampBases(cx); drawVentWorld(cx);');
+p('    drawOverlay(ox, oy);\n}','    drawOverlay(ox, oy); drawVentCutscene();\n}');
+p('    update(dt); render();\n    raf = requestAnimationFrame(loop);',"    update(dt); if(state==='off'){raf=0;return;} render();\n    raf = requestAnimationFrame(loop);");
+p('    const s = save || null;',"    const s = save || null; ventStage='idle';ventT=0;ventSeen=false;");
+p('window.shipArt = ART;','window.shipCrewSprite=heroImg;\nwindow.shipArt = ART;');
+return s;
+}
+function battlePatch(b){const p=(a,z)=>b=patch(b,a,z);
+p('function startRatEncounter() {','function startRatEncounter(unknown=false) {');
+p('    intro();\n}',`    bt.unknown=unknown===true;bt.uBroken=false;bt.uMenuT=0;bt.uLastHit=-1;bt.uBreakT=undefined;bt.uHazard=null;E.uDx=0;E.uEye=false;E.uColor='#d5d9e5';
+    if(bt.unknown){E.showRat=false;E.showSym=false;bt.fade=0;MUSIC.start();playerTurn('* НЕИЗВЕСТНЫЙ преграждает путь.');}else intro();
+}`);
+p('    bt.flavor = text ||',"    if(bt.unknown){bt.uMenuT=0;bt.uLastHit=-1;text=text||'* Неизвестный не отступает.';}\n    bt.flavor = text ||");
+p('    bt.sel = i; S.select();',"    if(bt.unknown&&bt.uBroken&&(i===1||i===3)){S.miss();return;}\n    bt.sel = i; S.select();");
+p('async function fightResolve(acc) {',`async function fightResolve(acc) {
+ if(bt.unknown){await wait(.10);S.slash();E.slash=0;const sign=Math.random()<.5?-1:1;tween(E,'uDx',sign*L.eS*.55,.11);await wait(.12);S.miss();E.fx={text:'ПРОМАХ',col:'#c8c8c8',t:0};await wait(.25);tween(E,'uDx',0,.23);await wait(.28);bt.fight=null;bt.box='text';return;}`);
+p('async function enemyTurn() {\n    if (!bt.on) return;','async function enemyTurn() {\n    if (!bt.on) return;\n    if(bt.unknown)return unknownTurn();');
+p('function dodgeUpdate(dt) {','function dodgeUpdate(dt) {\n    if(bt.unknown)return unknownDodge(dt);');
+p("    if (bt.mode === 'dodge') dodgeUpdate(dt);","    if (bt.mode === 'dodge') dodgeUpdate(dt);\n    if(bt.unknown&&bt.uBroken&&['menu','list'].includes(bt.mode))unknownMenuUpdate(dt);");
+p('function drawEnemy() {','function drawEnemy() {\n    if(bt.unknown)return drawUnknown();');
+p('function drawEnemyHp() {',"function drawEnemyHp() {\n    if(bt.unknown){c.fillStyle='#a6adb9';c.font='12px '+FONT;c.textAlign='center';c.fillText('???',L.cx,L.hpY);c.textAlign='left';return;}");
+p("else if (bt.box === 'board') { drawBullets(); if (H.show) drawSoul(); }","else if (bt.box === 'board') { if(bt.unknown)drawUnknownHazards();else drawBullets(); if (H.show) drawSoul(); }");
+p('    drawBox(); drawStats(); drawButtons(); drawHint();','    drawBox(); drawStats(); drawButtons(); drawHint();\n    if(bt.unknown)drawUnknownMenu();');
+p('next += SD; step++;','next += SD*(bt.unknown ? .72 : 1); step++;');
+p('window.startRatEncounter = startRatEncounter;',`// KOSMIK CHAPTER 2: UNKNOWN
+async function unknownTurn(){
+ if(!bt.on)return;const turn=++bt.turn;
+ if(turn>2){bt.mode='busy';bt.box='text';H.show=false;bt.uHazard=null;boxTo(L.boxW,L.boxH);await txSay(['* Продолжение следует.']);if(!bt.on)return;MUSIC.stop(.4);closeBattle();HERO.flags.unknownPreviewDone=true;resumeShip({});return;}
+ if(turn===2){E.uEye=true;bt.mode='busy';bt.box='text';txClear();bt.uBreakT=bt.t;S.slash();await wait(.45);bt.uBroken=true;S.crack();bt.sel=0;await wait(.2);}
+ bt.mode='dodge';bt.box='board';txClear();H.show=false;const side=Math.min(240,L.boxBot-55);boxTo(side,side);await boxWait();if(!bt.on)return;
+ const I=inner();H.x=I.x0+26;H.y=I.y1-26;H.show=true;H.inv=0;bt.uHazard={turn,t:0,colors:Array.from({length:2},()=>Math.random()<.5?'blue':'orange'),checked:[]};
+}
+function unknownDamage(){if(H.inv>0||!bt.on||bt.mode==='dead')return;HERO.hp=Math.max(0,HERO.hp-3);H.inv=.75;bt.shake=.18;S.hurt();if(HERO.hp===0){bt.uHazard=null;death();}}
+function unknownDodge(dt){
+ const U=bt.uHazard;if(!U)return;const I=inner();U.t+=dt;
+ let mx=(kd('ArrowRight','KeyD')?1:0)-(kd('ArrowLeft','KeyA')?1:0),my=(kd('ArrowDown','KeyS')?1:0)-(kd('ArrowUp','KeyW')?1:0);
+ if(bj.id!==null){mx+=bj.x;my+=bj.y;}
+ const moving=Math.hypot(mx,my)>.12,sign=U.turn===2&&U.t>=1.6&&U.t<3.6?-1:1,n=Math.max(1,Math.hypot(mx,my));
+ H.x=clamp(H.x+sign*mx/n*145*dt,I.x0+9,I.x1-9);H.y=clamp(H.y+sign*my/n*145*dt,I.y0+8,I.y1-8);
+ if(U.turn===1){if(U.t<.24&&(Math.abs(H.x-I.cx)<13||Math.abs(H.y-I.cy)<13))unknownDamage();
+ for(let j=0;j<2;j++){const hit=1.15+j*1.05;if(U.t>=hit&&!U.checked[j]){U.checked[j]=true;const mode=U.colors[j];if(mode==='blue'?moving:!moving)unknownDamage();S.slash();}}
+ if(U.t>=2.95&&bt.mode==='dodge')finishUnknown();}
+ else{for(let j=0;j<10;j++){const elapsed=U.t-(.5+j*.22),x=I.x0+(j+.5)*I.w/10,y=I.y0+elapsed*470;if(elapsed>=0&&Math.abs(H.x-x)<9&&Math.abs(H.y-y)<17)unknownDamage();}
+ if(!U.checked[0]&&U.t>=1.6){U.checked[0]=true;S.slash();bt.shake=.16;}
+ if(U.t>=3.9&&bt.mode==='dodge')finishUnknown();}
+}
+function finishUnknown(){bt.uHazard=null;H.show=false;E.uColor='#d5d9e5';playerTurn();}
+function drawUnknown(){
+ const x=L.cx+E.uDx,y=L.eCY,s=Math.max(52,L.eS*.78),w=s*28/46;c.save();c.imageSmoothingEnabled=false;
+ const im=window.shipCrewSprite;if(im&&im.complete&&im.naturalWidth){c.filter='brightness(.48) saturate(.35)';c.drawImage(im,0,0,28,46,x-w/2,y-s/2,w,s);c.filter='none';}else{c.fillStyle='#343b49';c.fillRect(x-w/2,y-s/2,w,s);}
+ if(E.uEye){c.fillStyle='#f7474b';c.fillRect(x+s*.045,y-s*.30,6,3);}c.fillStyle=E.uColor||'#ddd';c.beginPath();c.moveTo(x+w*.45,y+s*.12);c.lineTo(x+w*.9,y-s*.12);c.lineTo(x+w*.82,y+s*.20);c.closePath();c.fill();c.restore();
+}
+function drawUnknownHazards(){
+ const U=bt.uHazard;if(!U)return;const I=inner();c.save();c.beginPath();c.rect(I.x0,I.y0,I.w,I.h);c.clip();
+ if(U.turn===1){if(U.t<.24){c.fillStyle='#e7e9f4';c.fillRect(I.cx-9,I.y0,18,I.h);c.fillRect(I.x0,I.cy-9,I.w,18);}
+ for(let j=0;j<2;j++){const hit=1.15+j*1.05,mode=U.colors[j],col=mode==='blue'?'#43a9ff':'#ff9b43';if(U.t>=hit-.55&&U.t<hit+.2){E.uColor=col;c.strokeStyle=col;c.lineWidth=3;c.strokeRect(I.x0+2,I.y0+2,I.w-4,I.h-4);c.fillStyle=col;c.font='11px monospace';c.textAlign='center';c.fillText(mode==='blue'?'НЕ ДВИГАЙСЯ':'ДВИГАЙСЯ',I.cx,I.y0+12);c.textAlign='left';if(U.t>=hit){c.globalAlpha=.24;c.fillRect(I.x0,I.y0,I.w,I.h);c.globalAlpha=1;}}}}
+ else{for(let j=0;j<10;j++){const t=U.t-(.5+j*.22),x=I.x0+(j+.5)*I.w/10+(t<0?Math.sin(U.t*55+j)*1.5:0),y=I.y0+Math.max(0,t)*470;if(y>I.y1+20)continue;c.fillStyle='#e4e6ed';c.beginPath();c.moveTo(x-3,y-10);c.lineTo(x+3,y-10);c.lineTo(x,y+14);c.closePath();c.fill();}
+ if(U.t>=1.6&&U.t<3.6){c.fillStyle='rgba(20,25,55,.20)';c.fillRect(I.x0,I.y0,I.w,I.h);c.fillStyle='#b8c5ff';c.font='10px monospace';c.fillText('ИНВЕРСИЯ',I.x0+5,I.y0+5);}}
+ c.restore();
+}
+function unknownMenuUpdate(dt){bt.uMenuT+=dt;if(bt.mode!=='menu')return;const run=1.55,cycle=run+1,phase=bt.uMenuT%cycle,pass=Math.floor(bt.uMenuT/cycle);if(phase>=run||bt.uLastHit===pass)return;const x=L.bx+phase/run*(L.bw*4+L.bgap*3),r=btnRect(bt.sel);if(Math.abs(x-(r.x+r.w/2))<13){bt.uLastHit=pass;unknownDamage();}}
+function drawUnknownMenu(){
+ if(!bt.uBroken&&!(bt.uBreakT!==undefined&&bt.t-bt.uBreakT<.45))return;c.save();
+ if(bt.uBroken)for(const i of [1,3]){const r=btnRect(i);c.fillStyle='#101014';c.fillRect(r.x,r.y,r.w,r.h);c.strokeStyle='#6c4147';c.lineWidth=2;c.beginPath();c.moveTo(r.x,r.y);c.lineTo(r.x+r.w,r.y+r.h);c.stroke();}
+ if(bt.uBreakT!==undefined&&bt.t-bt.uBreakT<.45){const r=btnRect(1);c.fillStyle='#e3e3ed';c.fillRect(r.x+r.w*.5,r.y-75+Math.min(1,(bt.t-bt.uBreakT)/.35)*75,5,43);}
+ if(bt.uBroken&&['menu','list'].includes(bt.mode)){const phase=bt.uMenuT%2.55;if(phase<1.55){const x=L.bx+phase/1.55*(L.bw*4+L.bgap*3),y=L.btnY+L.btnH*.5;c.fillStyle='#ecedf2';c.beginPath();c.moveTo(x-20,y-3);c.lineTo(x+10,y);c.lineTo(x-20,y+3);c.closePath();c.fill();}}c.restore();
+}
+window.startUnknownEncounter=()=>startRatEncounter(true);
+window.startRatEncounter = startRatEncounter;`);
+return b;}
+function indexPatch(h){return patch(patch(h,'<script src="ship.js?v=6"></script>','<script src="ship.js?v=7-vent"></script>'),'<script src="battle.js?v=6"></script>','<script src="battle.js?v=7-vent"></script>');}
+const status=document.getElementById('status'), dl=document.getElementById('downloads');let urls=[];
+function build(s,b,h){const out={'ship.js':shipPatch(s),'battle.js':battlePatch(b),'index.html':indexPatch(h)};new Function(out['ship.js']);new Function(out['battle.js']);for(const url of urls)URL.revokeObjectURL(url);urls=[];dl.replaceChildren();for(const [name,content] of Object.entries(out)){const url=URL.createObjectURL(new Blob([content],{type:name.endsWith('.html')?'text/html':'text/javascript'}));urls.push(url);const a=document.createElement('a');a.href=url;a.download=name;const btn=document.createElement('button');btn.textContent='Скачать '+name;a.append(btn);dl.append(a,document.createElement('br'));}status.textContent='Сборка готова. Синтаксис JavaScript проверен. Скачайте три файла.';}
+function fail(e){status.textContent='Сборка остановлена: '+e.message+'\nОригинальные файлы не изменены.';}
+document.getElementById('online').onclick=async()=>{try{status.textContent='Загружаю...';const data=await Promise.all(['ship.js','battle.js','index.html'].map(async name=>{const r=await fetch('https://raw.githubusercontent.com/Maksimozo-1/Kosmik_undertale/main/'+name,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.text();}));build(...data);}catch(e){fail(e);}};
+document.getElementById('local').onclick=async()=>{try{const f=['ship','battle','index'].map(id=>document.getElementById(id).files[0]);if(f.some(x=>!x))throw Error('Выберите все три файла');build(...await Promise.all(f.map(x=>x.text())));}catch(e){fail(e);}};
+</script></html>
